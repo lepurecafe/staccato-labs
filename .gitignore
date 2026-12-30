@@ -1,0 +1,21 @@
+# Publish only the static site. Keep working files and earlier drafts local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/styles.css
+!/main.js
+!/projects.js
+!/assets/
+
+**/.*
+!/.gitignore
+!/.nojekyll
+/assets/mark.svg
+/assets/apps/*-icon.jpg
+/assets/apps/6791138988-icon.png
+/assets/apps/*/julsaiLight.png
+/assets/apps/iphone-*.png
+/assets/apps/watch-*.png
+/assets/editorial/layla.png
+/assets/editorial/ride-reaction.png

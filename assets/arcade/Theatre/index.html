@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c141a">
+<title>비가 그친 극장 · 은하극장</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <canvas id="screen" tabindex="0" aria-label="은하극장 내부. 화면을 드래그하거나 방향키로 둘러보세요."></canvas>
+  <div class="edges" aria-hidden="true"></div>
+  <div class="bars" aria-hidden="true"></div>
+  <div id="hud">
+    <header>
+      <div class="title"><svg width="44" height="47" viewBox="0 0 44 48" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="21" r="18"/><path d="M19 9A13 13 0 1 0 33 25A13 13 0 0 1 19 9Z" fill="currentColor" stroke="none"/><path d="M28 8L29 13L33 14L29 15L28 20L27 15L23 14L27 13Z" fill="currentColor"/><path d="M5 36H39 M10 40H34 M17 44H27"/></svg>
+      <div><h1>비가 그친 극장</h1><small id="place">은하극장　·　2026. 08. 17</small></div></div>
+      <nav>
+        <button id="sound" title="소리 켜기 / 끄기 (M)" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="wave" d="M15 9Q18 12 15 15M18 6Q24 12 18 18"/><path class="off" d="M16 10L21 15M16 15L21 10"/></svg></button>
+        <button id="book" title="기억 수첩 (Q)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H20V21H6Q4 21 4 19V5Q4 3 6 3Z M8 3V21 M12 8H17 M12 12H15"/></svg><span>수첩</span><small id="count">0 / 3</small></button>
+        <button id="help" title="조작법 (Esc)" aria-label="조작법"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9A2.5 2.5 0 1 1 13.7 11Q12 12 12 14 M12 16V17"/></svg></button>
+        <a href="../index.html#Theatre" title="다섯 게임으로 돌아가기" aria-label="게임 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4V20H10 M9 12H21 M17 8L21 12L17 16"/></svg></a>
+      </nav>
+    </header>
+    <div id="aim" aria-hidden="true"></div>
+    <div id="beacon" hidden aria-hidden="true"><i></i></div>
+    <div id="toast" role="status" hidden></div>
+    <div class="actions">
+      <div id="context"><span id="chapter"></span><span id="subtitle"></span></div>
+      <div class="task">
+        <button id="mainAction"><kbd id="actionKey">E</kbd><span id="actionLabel">물속 무대를 들여다본다</span></button>
+        <button id="guide" title="시선 안내 (F)"><kbd>F</kbd><span>길잡이</span></button>
+      </div>
+      <footer>
+        <span><b>WASD</b> 이동</span><span><b>드래그 · 방향키</b> 보기</span>
+        <span><b>바닥 클릭 · Space</b> 물 붓기</span><span><b>R</b> 물 걷기</span><span><b>Esc</b> 조작법</span>
+      </footer>
+    </div>
+    <div id="pad" aria-label="이동"><i></i><span>이동</span></div>
+    <div class="finger">화면을 밀어 둘러보세요</div>
+  </div>
+  <div id="reveal" aria-live="polite" hidden></div>
+  <section id="story" hidden>
+    <small id="date"></small><h2 id="memory"></h2><p id="text"></p>
+    <blockquote id="line"></blockquote>
+    <div class="row"><button class="choice" id="continue"></button><a id="leave" href="../index.html#Theatre" hidden>게임 목록</a></div>
+  </section>
+  <div id="curtain" hidden>
+    <section class="sheet" id="sheet" aria-labelledby="title" role="dialog" aria-modal="true" tabindex="-1">
+      <button id="close" aria-label="닫기">×</button>
+      <small id="heading"></small><h2 id="title"></h2>
+      <div id="instructions" hidden>
+        <p>내일 극장이 사라진다. 서른 해 전 엄마의 마지막 노래가 아직 여기에 남아 있다.</p>
+        <dl>
+          <dt>W A S D</dt><dd>걷기　·　Shift 로 빠르게</dd>
+          <dt>드래그 / 방향키</dt><dd>시선 돌리기</dd>
+          <dt>바닥 클릭 / Space</dt><dd>그 자리에 물을 붓거나 옮기기</dd>
+          <dt>E / 화면 아래 버튼</dt><dd>물에 비친 기억 보기, 문 열기</dd>
+          <dt>F / 길잡이</dt><dd>다음 단서 쪽으로 시선 맞추기</dd>
+          <dt>R　·　Q　·　M</dt><dd>물 걷기　·　수첩　·　소리</dd>
+        </dl>
+        <p class="hint">내 눈과 단서를 잇는 바닥을 찾아보세요. 같은 물이라도 한 걸음 물러서면 비치는 것이 달라집니다.</p>
+        <div class="row"><button class="choice" id="resume">극장으로</button><button id="restart">처음부터</button></div>
+      </div>
+      <div id="journal" hidden></div>
+      <div id="lock" hidden>
+        <p>마지막 공연이 끝난 시각을 네 자리로 입력하세요.</p>
+        <output id="digits" aria-label="입력한 번호"></output>
+        <div id="keys"></div>
+        <p id="error" role="status"></p>
+      </div>
+    </section>
+  </div>
+  <section id="loading"><i></i><h2>비가 그친 극장</h2><p>무대에 불을 켜는 중…</p><a href="../index.html#Theatre">게임 목록</a></section>
+  <noscript>이 게임은 JavaScript와 WebGL 2를 사용합니다.</noscript>
+</main>
+<script src="vendor/three.js"></script>
+<script src="materials.js"></script>
+<script src="world.js"></script>
+<script src="water.js"></script>
+<script src="journey.js"></script>
+<script src="sound.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

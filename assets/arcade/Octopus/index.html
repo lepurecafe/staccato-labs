@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>문어 이삿날 · Octopus Moving Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ico-audio" viewBox="0 0 24 24">
+      <path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/>
+      <path d="M16 8c3 2 3 6 0 8m3-12c6 5 6 11 0 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-muted" viewBox="0 0 24 24">
+      <path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/>
+      <path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-restart" viewBox="0 0 24 24">
+      <path d="M4 11a8.5 8.5 0 1 1 2 7M3 5v7h7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24">
+      <path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="13" r="8.8" fill="#ffd55f" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 8v6l4 1M9 1h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-drop" viewBox="0 0 24 24">
+      <path d="M12 1C10 6 4 10 4 14c0 12 16 12 16 0 0-5-6-8-8-13Z" fill="#55dff4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 13c-1 2 0 4 1 5" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-back" viewBox="0 0 24 24">
+      <path d="M21 12H4m7-7-7 7 7 7" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24">
+      <path d="m12 2 3.5 6 7 1.3-5 5 1.2 7-6.7-3-6.7 3 1.2-7-5-5 7-1.3Z" stroke="#193950" stroke-width="1.6" fill="currentColor" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <main id="stage" data-screen="title">
+    <canvas id="view" width="1280" height="720" aria-label="두 고양이가 문어 뽀글이의 수조를 들고 수산시장을 지나갑니다"></canvas>
+    <nav aria-label="메뉴">
+      <a class="tool back" href="../index.html#Octopus" id="back"><svg><use href="#ico-back"/></svg>게임 목록</a>
+      <button id="sound" class="tool" title="소리 끄기 (M)" aria-label="소리 끄기"><svg><use href="#ico-audio"/></svg></button>
+      <button id="restart" class="tool" title="다시 시작 (R)" aria-label="다시 시작" hidden><svg><use href="#ico-restart"/></svg></button>
+      <button id="pause" class="tool" title="일시정지 (Esc)" aria-label="일시정지" hidden><svg><use href="#ico-pause"/></svg></button>
+    </nav>
+    <section id="opening" aria-label="게임 시작">
+      <div class="wordmark">
+        <div class="english" lang="en">OCTOPUS MOVING DAY</div>
+        <h1 aria-label="문어 이삿날"><span>문</span><span>어</span> <span>이</span><span>삿</span><span>날</span></h1>
+        <p>물 <b>60L</b>를 지키며 뽀글이를 해맞이 항구까지!</p>
+      </div>
+      <div class="launch">
+        <button class="main-btn solo" id="solo"><b>1P</b> 혼자 운반 <small>자동 동행</small></button>
+        <button class="main-btn coop" id="coop"><b>2P</b> 둘이 운반 <small>로컬 협동</small></button>
+      </div>
+      <p class="legend"><span class="desktop">숫자 1 또는 2로도 시작할 수 있어요</span><span class="mobile">화면 버튼을 길게 눌러 움직여요</span></p>
+    </section>
+    <section id="hud" aria-label="운반 현황" hidden>
+      <div class="water panel">
+        <svg><use href="#ico-drop"/></svg><b id="litres">100L</b>
+        <div id="gauge" role="meter" aria-label="남은 물" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="liquid"></i></div>
+        <small>최소 60L</small>
+      </div>
+      <div class="route panel">
+        <div class="rail"><i id="travel"></i><i id="pin"></i></div><b id="progress">0%</b>
+      </div>
+      <div class="timer panel"><svg><use href="#ico-clock"/></svg><b id="clock">85초</b></div>
+    </section>
+    <section id="training" aria-label="도움말과 조작" hidden>
+      <div id="callout" role="status"><b id="badge"></b><span id="hint"></span></div>
+      <div id="commands"></div>
+    </section>
+    <section id="break" class="shade" role="dialog" aria-modal="true" aria-label="일시정지" hidden>
+      <article class="sheet">
+        <p class="tag" id="modeText"></p>
+        <h2>잠깐 쉬어 가요</h2>
+        <p class="body">물 <b>60L 이상</b>을 남기고 시간 안에 도착하세요.<br>계단에선 낮은 쪽을 들고, 문어가 붙으면 멈춰 보세요.</p>
+        <p class="key-guide" id="guide"></p>
+        <button class="main-btn" id="resume">계속 운반하기</button>
+        <div class="minor"><button id="retry">처음부터</button><button id="choose">인원 선택</button></div>
+      </article>
+    </section>
+    <section id="result" role="dialog" aria-modal="true" aria-label="배송 결과" hidden>
+      <article class="sheet">
+        <p class="tag" id="rank"></p>
+        <h2 id="outcome"></h2>
+        <div class="stars" aria-hidden="true"><svg><use href="#ico-star"/></svg><svg><use href="#ico-star"/></svg><svg><use href="#ico-star"/></svg></div>
+        <p id="why" class="body"></p>
+        <div class="stats">
+          <div><small>남긴 물</small><b id="finalWater"></b></div>
+          <div><small>운반 시간</small><b id="finalTime"></b></div>
+          <div><small>보충한 물</small><b id="finalFill"></b></div>
+        </div>
+        <p id="best"></p>
+        <button class="main-btn" id="again">한 번 더 운반하기</button>
+        <div class="minor"><button id="home">인원 선택</button><a href="../index.html#Octopus">게임 목록</a></div>
+      </article>
+    </section>
+  </main>
+  <aside id="landscape">화면을 가로로 돌리면 더 크게 즐길 수 있어요.</aside>
+  <script src="delivery.js"></script>
+  <script src="harbor.js"></script>
+  <script src="actors.js"></script>
+  <script src="sounds.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

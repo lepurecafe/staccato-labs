@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffc5d8">
+  <title>Staccato Labs — Apps &amp; Games</title>
+  <meta name="description" content="Staccato Labs의 앱과 게임을 만나보세요. Little Visit, PitchVibe, 리듬타고와 바로 즐길 수 있는 웹 게임 다섯 편.">
+  <link rel="icon" href="assets/editorial/staccato.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/issue.css">
+  <script src="projects.js" defer></script>
+  <script src="assets/layout.js" defer></script>
+  <script src="assets/reader.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="east" viewBox="0 0 32 32"><path d="M2 16h27m-11-11 11 11-11 11"/></symbol>
+    <symbol id="out" viewBox="0 0 32 32"><path d="M5 27 27 5M6 5h21v21"/></symbol>
+    <symbol id="cross" viewBox="0 0 32 32"><path d="m6 6 20 20M6 26 26 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.5 2.5v19L21 12z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 3v18m10-18v18"/></symbol>
+    <symbol id="star" viewBox="0 0 64 80"><path fill="currentColor" stroke="none" d="M32 0Q35 36 64 40Q35 42 32 80Q29 43 0 40Q29 37 32 0"/></symbol>
+    <symbol id="flower" viewBox="0 0 60 60">
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="30" cy="30" rx="10" ry="30"/><ellipse cx="30" cy="30" rx="10" ry="30" transform="rotate(60 30 30)"/><ellipse cx="30" cy="30" rx="10" ry="30" transform="rotate(120 30 30)"/>
+        <circle cx="30" cy="30" r="7" fill="var(--eye,#fffcec)"/>
+      </g>
+    </symbol>
+    <symbol id="curl" viewBox="0 0 160 54"><path d="M3 34C30-2 94-10 85 26S16 35 75 16c30-10 51-8 80 25m-7-18 8 20-24 1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a class="skip" href="#contents" data-en="Skip to contents">목차로 이동</a>
+  <header class="topline">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Staccato Labs"><svg class="ic"><use href="#flower"/></svg><span>Staccato Labs</span></a>
+      <nav id="nav" aria-label="Sections">
+        <a href="#contents">Contents</a><a href="#apps">Apps</a><a href="#games">Games</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a>
+      </nav>
+      <div class="prefs">
+        <button id="motion"></button>
+        <div class="langs"><button lang="ko" data-lang="ko">KO</button><span>/</span><button lang="en" data-lang="en">EN</button></div>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="book">
+    <div id="front" class="sheet single" data-chapter="cover"><div class="paper">
+    <section id="cover" data-key="visit" aria-label="Cover">
+      <div class="cover-inner">
+        <div class="colorprint" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1 class="masthead"><img src="assets/editorial/staccato.png" fetchpriority="high" alt="Staccato Labs"></h1>
+        <div class="issue" aria-hidden="true"><small>VOL.</small><b>01</b><span>2026.12</span></div>
+        <div class="sideprint" aria-hidden="true" lang="ja">スタッカートラボ</div>
+        <div class="edition-art" aria-hidden="true">
+          <div id="hero-figure">
+            <div class="actor"><img src="assets/editorial/milo.webp" alt=""><canvas id="milo" width="1152" height="880"></canvas></div>
+            <img class="jump" src="assets/editorial/yeonju-jump.png" alt="">
+            <img class="pair" src="assets/editorial/device-pair.png" alt="">
+          </div>
+        </div>
+        <div class="glints" aria-hidden="true">
+          <svg class="glint"><use href="#star"/></svg><svg class="glint"><use href="#star"/></svg><svg class="glint"><use href="#star"/></svg><svg class="glint"><use href="#star"/></svg>
+          <svg class="glint"><use href="#star"/></svg><svg class="glint"><use href="#star"/></svg>
+        </div>
+        <div class="cover-copy" aria-live="polite">
+          <h2 id="cover-title"></h2>
+          <svg viewBox="0 0 300 29" class="underline" aria-hidden="true"><path d="M4 22Q143-5 294 10Q163 11 96 25" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p id="cover-text"></p>
+          <button class="pill" id="open-film" aria-haspopup="dialog"><svg class="ic"><use href="#play"/></svg><span data-en="Watch film">영상 보기</span></button>
+        </div>
+        <div id="sticker" aria-hidden="true"></div>
+        <div class="cover-lines" aria-hidden="true"></div>
+        <div id="shortcuts"></div>
+        <div class="controls">
+          <button id="previous" class="circle prev"><svg class="ic"><use href="#east"/></svg></button>
+          <span id="cover-count"></span>
+          <button id="next" class="circle"><svg class="ic"><use href="#east"/></svg></button>
+        </div>
+        <a href="#contents" class="unfold"><span data-en="Open issue">목차 펼치기</span><svg class="ic"><use href="#east"/></svg></a>
+      </div>
+      <div class="wipe" aria-hidden="true"></div>
+    </section>
+    <div class="ticker" aria-hidden="true"></div>
+    </div></div>
+    <div id="inside"></div>
+    <section id="arcade" class="sheet paired" data-chapter="arcade" aria-label="Arcade">
+      <div class="paper">
+        <div class="leaf"><div class="face arcade-play">
+          <div class="imprint"><b>Staccato Labs</b><span data-en="Special supplement">특별 부록</span></div>
+          <div class="page-body">
+            <h2 class="arcade-type">Arcade<svg class="ic"><use href="#star"/></svg></h2>
+            <div id="cartridge"></div>
+          </div>
+          <div class="folio" data-label="Arcade"></div>
+        </div></div>
+        <div class="leaf"><div class="face arcade-index">
+          <div class="imprint"><b>Play list</b><span>Web Games</span></div>
+          <div class="page-body">
+            <h3 data-en="Five games, ready to play">설치 없이 즐기는 다섯 판</h3>
+            <div id="arcade-picks"></div>
+            <p class="play-note" data-en="In Korean. Best with a keyboard and mouse.">키보드와 마우스로 플레이하는 것을 권장합니다.</p>
+          </div>
+          <div class="folio" data-label="Arcade"></div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="sheet single" id="studio" data-chapter="studio"><div class="paper">
+    <div class="wrap">
+      <div class="headline"><h2>Studio</h2><p>Staccato Labs</p><span></span></div>
+      <div class="story"><p data-en="We make apps and games that draw on music, motion and a sense of timing.">음악과 움직임, 그 사이의 타이밍으로<br>앱과 게임을 만듭니다.</p>
+        <a href="mailto:staccatolabs@gmail.com">staccatolabs@gmail.com <svg class="ic"><use href="#out"/></svg></a>
+      </div>
+      <div class="signoff">
+        <img class="shibas" src="assets/editorial/shibas.webp" alt="" loading="lazy">
+        <a class="foot-logo" href="#top"><img src="assets/editorial/staccato.png" alt="Staccato Labs"></a>
+      </div>
+      <div class="end"><small>© Staccato Labs</small><div>
+        <a target="_blank" rel="noopener" href="https://www.instagram.com/staccatolabs/">Instagram</a>
+        <a target="_blank" rel="noopener" href="https://www.threads.com/@staccatolabs">Threads</a>
+      </div><a href="#top">Top ↑</a></div>
+    </div>
+  </div></footer>
+  <div id="page-curl" hidden aria-hidden="true"><div class="shade"></div><div class="backprint"></div></div>
+  <dialog id="project" aria-labelledby="detail-title">
+    <div class="detail">
+      <div class="gallery">
+        <div id="detail-media"></div>
+        <div class="gallery-bar"><button id="back" class="circle prev"><svg class="ic"><use href="#east"/></svg></button><span id="position" aria-live="polite"></span><button id="forward" class="circle"><svg class="ic"><use href="#east"/></svg></button></div>
+      </div>
+      <div class="about"><button id="dismiss" class="circle" autofocus><svg class="ic"><use href="#cross"/></svg></button>
+        <p id="detail-meta"></p><h2 id="detail-title"></h2>
+        <p id="description"></p><p id="credit"></p>
+        <div id="people"></div><div id="links"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
