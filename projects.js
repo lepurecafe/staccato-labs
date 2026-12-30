@@ -46,10 +46,10 @@ const portfolio = {
   air: {
     title:'AirGiggle', store:6796133953, version:'1.0.5', platform:'iPhone', screens:3,
     video:'clips/air.mp4', videoLabel:['아기 옷장','Baby’s wardrobe'],
-    tagline:['움직임에 반응하는 아기와 놀기','A baby who reacts to motion'],
+    tagline:['아이폰이 공중에 뜬 시간을 재는 게임','A game of airtime'],
     description:[
-      '작은 움직임에 아기의 표정과 목소리가 달라집니다. iPhone 가속도 센서가 감지한 움직임을 시간으로 기록하고, 목표에 가까워질수록 소리와 진동으로 반응합니다. 0.5초부터 10초까지 스무 개의 스테이지가 이어집니다.',
-      'A baby reacts with a change of expression and a giggle. The iPhone accelerometer measures short intervals of movement, with sound and haptics responding to your progress. Twenty stages range from half a second to ten seconds.'
+      'iPhone을 공중으로 살짝 던졌다가 다시 받는 게임입니다. 가속도 센서가 공중에 떠 있던 시간을 합산하고, 목표에 가까워지면 아기가 웃습니다. 0.5초부터 10초까지 스무 개의 스테이지가 이어집니다.',
+      'A gentle toss and catch sends the baby into the air. The iPhone accelerometer adds up the time spent airborne, and the baby giggles as you approach the goal. Twenty stages range from half a second to ten seconds.'
     ]
   },
   saber: {
@@ -62,49 +62,13 @@ const portfolio = {
       'When two nearby iPhones connect, the light on the hilt turns green. Sound and haptics follow each movement. Karl built the original prototype, hit detection and audio processing. Swipe near the base to switch hilts.'
     ]
   },
-  chord: {
-    title:'ChordFlow', platform:'iPhone',
-    video:'clips/chord.mp4', videoLabel:['코드 선택과 추가','Building a progression'],
-    tagline:['코드를 쌓고 멜로디를 비교하는 작곡 도구','Build chords and compare melodies'],
-    files:['chord.jpg','guide.jpg','listen.jpg'],
-    labels:[['코드 진행','Chord progression'],['멜로디','Melody'],['듣기','Listen']],
-    description:[
-      '같은 화음 위에서 음 하나가 바뀌면 어떤 느낌이 들까요? 코드 진행을 만들고 같은 반주 위에 두 가지 음계를 번갈아 들어 봅니다. 차이를 만드는 음은 악보와 건반에서 찾아볼 수 있습니다.',
-      'How much does one note change the feel of a chord? Build a progression, then compare two scales over the same accompaniment. The score and keyboard highlight the notes that make the difference.'
-    ]
-  },
-  form: {
-    title:'FormLab', version:'0.12', platform:'Mac',
-    tagline:['음악의 박자에 반응하는 3D 시각화 실험','3D motion set to the beat of a track'],
-    video:'formlab.mp4', videoLabel:['실행 영상','Performance video'],
-    files:['formlab.jpg'],
-    labels:[['앱 화면','App interface']],
-    description:[
-      '박자가 들리는 순간에 형태가 움직이기 시작하면 어떨까요? 그 순간에 움직임이 끝나면 또 어떻게 느껴질까요? 음악을 재생하며 입체 형태가 펼쳐지고 멈추는 시점을 조절하는 Mac 앱입니다.',
-      'Should a shape start moving on the beat, or arrive there? This Mac app lets you tune the moment a three-dimensional form opens up and settles as a track plays.'
-    ],
-    credit:['정지 이미지는 같은 시점의 SwiftUI 인터페이스와 Metal 렌더를 합친 자료입니다.','The still image combines the SwiftUI interface with its Metal frame at the same instant.']
-  },
-  tools: {
-    title:'iPhone Utilities', platform:'iPhone',
-    video:'clips/tools.mp4', videoLabel:['계산기 · 타이머 · 시계','Calculator · Timer · Clock'],
-    tagline:['숫자를 다르게 보여 주는 계산기, 타이머, 시계','Three studies in numbers and type'],
-    files:['calculator.png','timer.png','clock.png'],
-    labels:['Aperture Calculator','Split Horizon','Counterpoise Clock'],
-    description:[
-      '숫자의 크기와 위치를 바꿔 가며 SwiftUI로 세 가지 앱을 만들었습니다. 계산기는 결과를 넓은 띠 안에 보여 줍니다. 타이머는 두 색의 경계선을 밀어 시간을 정하고, 시계는 시와 분을 대각선으로 나눠 보여 줍니다.',
-      'Three SwiftUI apps explore the scale and placement of numbers. The calculator frames the result in a broad band. Drag the dividing line to set the timer. The clock puts hours and minutes on a diagonal.'
-    ]
-  }
 };
-
-// The public product pages are independent of this local edition.
 const pages='https://lepurecafe.github.io/';
 const localizedSite=dir=>[pages+dir+'/?lang=ko',pages+dir+'/?lang=en'];
 const regionalSite=dir=>[pages+dir+'/',pages+dir+'/en/'];
 const film=['프로모션 영상','Campaign film'];
 Object.assign(portfolio.visit,{site:localizedSite('cat-break-site'),promo:'the-little-pause.mp4',poster:'film-cover.jpg'});
-Object.assign(portfolio.pitch,{site:localizedSite('PitchVibe'),promo:['pitch-KO.mp4','pitch-EN.mp4']});
+portfolio.pitch.site=localizedSite('PitchVibe');
 portfolio.jul.site=localizedSite('julsai');
 portfolio.air.site=regionalSite('AirGiggle');
 portfolio.talkie.site=pages+'Talkie/';
@@ -124,8 +88,7 @@ portfolio.rhythm={
 };
 portfolio.sky={
   title:'Skyward Tower',display:['하늘탑','Skyward Tower'],platform:'Mac',site:regionalSite('skyward-tower-site'),
-  stage:['개발 중','In development'],promo:'skyward.mp4',promoLabel:['항구의 작은 지휘자','The Little Conductor'],poster:'tower.jpg',
-  gameplay:'gameplay.mp4',art:['lighthouse-harbor.jpg','tower.jpg'],labels:[['등대 선착장','Lighthouse harbor'],['나선 계단','Spiral stairs']],
+  stage:['개발 중','In development'],
   tagline:['여섯 명이 함께 쌓는 하늘까지의 계단','Six builders, one staircase to the sky'],
   description:['누군가는 벽돌을 나르고, 누군가는 도르래를 당깁니다. 등대 옆 작업장에서 출발해 탑을 한 바퀴씩 감싸는 계단을 쌓아 올립니다. 혼자서도, 최대 여섯 명이 함께해도 좋습니다.','Haul bricks, pull the rope and lay the next stair. Start beside the lighthouse and wrap a staircase around the tower. Build on your own or with up to five other players.']
 };
@@ -153,34 +116,128 @@ portfolio.audio={
     'Reverb 01S can pull the reverb back as you play and let it swell between notes. Delay 01S, 02S and 03S shape echoes. Repeat 01 turns a fragment into a rhythm. Dynamics 01 and Modulation 01 shape the attack and tone. Play a single line on Synth 01 or voice a chord on Synth 02.'
   ]
 };
+// Editorial media. Paths below are relative to assets/issue8 unless rooted in assets/.
+const still=(file,ko,en,wide=true)=>({file,label:[ko,en],wide});
+const reel=(file,ko,en,duration,poster,wide=true,track)=>({
+  ...still(file+'.mp4',ko,en,wide),duration,poster:poster||file+'.jpg',movie:true,track
+});
+const trio=[
+  ['split','Split Horizon','타이머','Timer','두 색의 경계를 밀어 시간을 정합니다.','Drag the boundary to set the time.','0:18'],
+  ['aperture','Aperture','계산기','Calculator','등호를 누르면 결과 창이 열립니다.','Press equals to open the result window.','0:12'],
+  ['counterpoise','Counterpoise','시계','Clock','자정에 시와 분이 반대로 움직입니다.','At midnight, hours and minutes move apart.','0:10']
+];
+portfolio.tools={
+  title:'iPhone Utilities',platform:'iPhone · iPad',stage:['앱 세 편','Three apps'],
+  tagline:['숫자를 움직이는 세 가지 방식','Three ways to put numbers in motion'],
+  description:['시간을 정하는 손짓, 답이 나오는 순간, 날짜가 바뀌는 자정을 각각 하나의 동작으로 설계했습니다. Split Horizon, Aperture, Counterpoise는 같은 서체와 색을 쓰는 세 개의 독립 앱입니다.',
+    'Setting a timer, finding an answer and crossing midnight each have a gesture of their own. Split Horizon, Aperture and Counterpoise are separate apps that share a palette and typeface.'],
+  credit:['시뮬레이터 실행 영상입니다. 시계는 자정 직전으로 맞췄습니다.','Simulator recordings with the clock set just before midnight.'],
+  media:[reel('pocket/trio','세 앱의 움직임','Three apps in motion','0:18','pocket/trio.png'),
+    ...trio.map(([file,title,ko,en,,,time])=>reel('pocket/'+file,title+' · '+ko,title+' · '+en,time,'pocket/'+file+'.png',false)),
+    reel('pocket/ipad','iPad · 가로 전환','iPad · Rotation','0:19'),reel('pocket/duo','Duo · 접힘과 회전','Duo · Fold and rotate','0:30')]
+};
+const issue9='assets/issue9/';
+portfolio.pitch.labels=[
+  ['무음 진동 타이머','Silent haptic timer'],['남은 시간','Time left'],['화면 표시','Display modes'],
+  ['테마 선택','Choose a theme'],['구간별 진동','Haptic cues'],['크리스마스 리본','Christmas Ribbon']
+];
+portfolio.jul.labels=[['여러 문서 열기','Document tabs'],['목차로 이동','Outline'],['원문 편집','Source editor'],['일정표','Tables'],['체크리스트','Checklists']];
+portfolio.air.labels=[['목표 시간','Target time'],['시간 누적','Airtime'],['스테이지 완료','Stage complete']];
+portfolio.talkie.labels=[['전화 걸기','Start a call'],['통화 화면','Call controls'],['긴급 연락','Emergency contacts'],['시나리오','Scenarios'],['사용 안내','Instructions']];
+portfolio.saber.labels=[['조작 안내','Controls'],['빨간 손잡이','Red saber'],['초록 손잡이','Green saber']];
+
+// One slide per step in the 2027 app. The four bars use its own 88 BPM synthesizer.
+const lesson=[
+  ['intro.jpg','original','네 화음 듣기','Hear four chords','선이 높을수록 높은 음입니다. 네 화음이 지나가는 동안 다섯 선을 따라가 보세요.','Higher lines mean higher notes. Follow the five lines through four chords.'],
+  ['voice.jpg','original','한 음 따라가기','Follow a voice','앱에서 건반 아래 음을 누르면 한 줄만 밝아집니다. 다른 네 음이 움직일 때 이 선은 어디로 갈까요?','Select a note below the keys in the app. Its line stays bright as the other voices move.'],
+  ['bass.jpg','bass','베이스 바꾸기','Change the bass','세 번째 D13을 A♭7으로 바꿨습니다. 가장 낮은 음이 A, A♭, G로 반음씩 내려갑니다.','Swap D13 for A♭7. The bass walks down two half steps from A through A♭ to G.'],
+  ['octave.jpg','octave','한 옥타브 위로','Move one octave','세 번째 화음의 음 하나를 한 옥타브 올리면 마지막 화음의 높은 F♯이 한 마디 먼저 들립니다.','Lift one note of the third chord an octave. The high F♯ of the last chord arrives a bar early.'],
+  ['write.jpg','write','내가 고른 마지막 마디','Write the ending','추천 화음 여섯 개 중 하나를 골라 Add로 넣습니다. 여기서는 처음의 Em9으로 돌아옵니다.','Pick one of six suggestions and tap Add. This version returns to the opening Em9.'],
+  ['home.png','home','집으로 돌아오는 끝','Home','D7에서 G로 돌아가면 한 문장이 끝난 듯합니다. 다음 예시와 끝 두 마디를 비교해 보세요.','D7 resolves to G like a full stop. Compare the last two bars with Open.'],
+  ['open.png','open','열린 끝','Open','이번엔 C에서 D로 끝납니다. 같은 두 마디로 시작했지만 다음 화음을 더 듣고 싶어집니다.','The same opening pair leads to C and D. Listen for the pull toward another chord.']
+];
+portfolio.chord={
+  title:'ChordFlow',platform:'iPhone · iPad',stage:['2027 에디션','2027 edition'],
+  tagline:['한 음을 바꾸면 곡의 끝이 달라질까?','Can one note change the ending?'],
+  description:['처음 네 화음을 듣고, 다섯 성부 중 하나를 골라 따라갑니다. 베이스와 옥타브를 바꿔 비교한 뒤 마지막 마디를 직접 씁니다. 완성한 곡은 편집기에서 이어 쓸 수 있습니다.','Hear four chords and follow one of five voices. Change the bass, move a note up an octave, then write the last bar and open your piece in the editor.'],
+  media:[...lesson.map(([file,a,k,e,ko,en])=>({...still(issue9+'chord/'+file,k,e,false),audio:issue9+'chord/'+a+'.wav',note:[ko,en]})),
+    still(issue9+'chord/editor.png','코드 편집기','Editor',false),still(issue9+'chord/listen.png','성부 듣기','Listen to voices',false)]
+};
+portfolio.stillroom={
+  title:'Stillroom',platform:'iPhone',site:regionalSite('stillroom'),stage:['카메라','Camera'],
+  tagline:['28, 35, 50mm로 다시 보는 일상','Three views of the everyday'],
+  description:['한 걸음 다가가는 대신 렌즈를 바꿔 보세요. 세 가지 화각으로 구도를 잡고, 노출을 조절해 빛과 그림자의 경계를 찾습니다. 진한 흑백과 두 가지 컬러 룩으로 촬영할 수 있습니다.',
+    'Switch between three focal lengths, then adjust exposure to find the edge between light and shade. Shoot in deep black and white or choose one of two color looks.'],
+  credit:['시뮬레이터에서 정물 샘플로 촬영한 화면입니다.','Simulator captures using a sample still life.'],
+  media:[['camera','구도','Frame'],['ev','노출','Exposure'],['recent','한 장 보기','Review'],['grid','최근 사진','Recents']].map(([n,k,e])=>still('pocket/stillroom-'+n+'.jpg',k,e,false))
+};
+portfolio.burgerlog={
+  title:'BurgerLog',platform:'iPhone',stage:['공동 가계부','Shared budget'],
+  tagline:['이번 달, 오늘 쓸 수 있는 돈','What can we spend today?'],
+  description:['이달 예산에서 남은 금액과 하루에 쓸 수 있는 돈을 확인합니다. 주간 막대를 누르면 그날의 지출이, 식비를 열면 한 끼씩 쓴 금액이 보입니다.','See the remaining budget and your daily limit. Pick a bar to see spending by day, or open Food for a meal-by-meal breakdown.'],
+  credit:['예시 거래를 넣어 시뮬레이터에서 촬영한 앱 화면입니다.','Simulator captures of the app with sample transactions.'],
+  media:[['month','월간 예산','Monthly budget'],['week','요일별 지출','Weekly spending'],['detail','식비 상세','Food details'],['edit','기록 수정','Edit an entry']].map(([n,k,e])=>still(issue9+'burger/'+n+'.png',k,e,false))
+};
+portfolio.c3={
+  title:'Hambukstacks',display:['햄북스딱스','Hambukstacks'],platform:'visionOS',stage:['아카데미 C3','Academy C3'],
+  team:['Hazel','Shayne','Zoe','Hunchi','Mokryun'],
+  tagline:['햄버거 한 층에 메모 한 장','One note per layer'],
+  description:['책상에 햄버거를 놓고 재료마다 메모를 씁니다. 다시 볼 한 장은 꺼내서 눈높이의 벽에 붙여 두세요.',
+    'Place a burger on your desk and write a note on each ingredient. Pull out the one you need and pin it to the wall at eye level.'],
+  credit:['메모 저장과 효과음 재생을 구현하고 홍보 영상의 연출과 음악을 맡았습니다.','Our contribution included note storage, sound playback, film direction and music.'],
+  media:[reel('c3/demo','공간 메모 시연','Spatial demo','0:22','c3/burger.jpg'),...['burger','write','pin','stack'].map((n,i)=>still('c3/'+n+'.jpg',['책상 위의 햄버거','메모 쓰기','벽에 붙이기','메모 쌓기'][i],['Place','Write','Pin','Stack'][i]))]
+};
+const forms=[['gorge','협곡','Gorge'],['weave','직조','Weave'],['iris','홍채','Iris'],['fault','단층','Fault'],['tension','장력','Tension']];
+portfolio.form={
+  title:'FormLab',platform:'Mac',version:'0.15',stage:['음악 시각화','Music visualization'],
+  tagline:['소리가 바뀌는 순간, 시선은 어디로 갈까?','When the lead changes, where does your eye go?'],
+  description:['기타와 드럼이 주고받는 짧은 리듬을 다섯 조형으로 들어 보세요. 같은 연주를 두고 선과 면이 어떻게 반응하는지 비교할 수 있습니다.','Listen to a short exchange between guitar and drums. Five forms respond to the very same performance.'],
+  media:[reel('form/glass-relay','Glass Relay · 전곡','Glass Relay · Full track','2:27'),
+    ...forms.map(([file,k,e])=>reel(issue9+'form/'+file,'Funk · '+k,'Funk · '+e,'0:08')),
+    still('form/app.jpg','협곡과 연출 악보','Gorge and the motion score'),
+    ...forms.map(([file,k,e])=>reel('form/'+file,'교창 · '+k,'Antiphon · '+e,'0:27'))]
+};
+portfolio.audio.extra=[still('lab/delay2.png','Delay 02S · 시차','Delay 02S'),still('lab/synth1.png','Synth 01 · 이음','Synth 01')];
 portfolio.design={
   title:'Character design systems',display:['캐릭터 디자인 시스템 연구','Character design systems'],
-  platform:'Web · Print',stage:['디자인 연구','Design study'],wide:true,
-  tagline:['전통 문양부터 픽셀 아트까지, 색과 활자, 도형이 화면과 인쇄물에서 만드는 인상을 비교했습니다.','A study of color, type and shape across print and screens, from traditional motifs to pixel art.'],
-  files:['notes/gyeol.png','notes/mid-century.png'],
-  labels:[['결 · 오방색과 문양','Gyeol · Color and pattern'],['미드센추리 · 표지 실험','Mid-Century · Cover study']],
-  description:[
-    '똑같은 내용을 다른 방식으로 편집하면 어떤 성격이 드러날까요? 〈결〉에서는 오방색과 전통 문양을, 미드센추리 연구에서는 기하학적 도형과 활자의 비례를 실험했습니다. 각 스타일의 규칙을 웹 페이지, 발표 자료, 인쇄물에 적용해 비교했습니다.',
-    'What gives a page its character? Gyeol draws on the five traditional Korean colors and repeating patterns. The Mid-Century study pairs geometric forms with contrasting type. We compared how these visual rules work across web pages, slides and print.'
-  ]
+  platform:'Web · Print',stage:['디자인 연구','Design studies'],
+  description:['브랜드의 성격이 색, 글자, 버튼에 어떻게 담기는지 연구합니다. 우편 서비스와 자동차의 시각 언어를 재구성하고, 세 시대의 Apple 인터페이스를 비교했습니다.','How do color, typography and controls give a brand its character? These studies explore postal services, automotive design and three eras of Apple interfaces.'],
+  credit:['독립적으로 진행한 디자인 연구입니다.','Independent design studies.'],
+  media:[...[
+    ['la-poste','La Poste · 색상 체계','La Poste · Palette'],['html-la-poste-system','발송과 조회','Postal services'],
+    ['90s-bmw','BMW · 1990년대','BMW · 1990s'],['html-90s-bmw-system','기술 문서','Technical typography'],
+    ['launch','1M Electric · 웹','1M Electric · Web'],['html-bmw-pamphlet','1M Electric · 인쇄','1M Electric · Print'],
+    ['apple-2000s','2000년대 · Aqua','2000s · Aqua'],['apple-style-2','2010년대 · iOS','2010s · iOS'],['apple-style-1','2020년대 · HIG','2020s · HIG']
+  ].map(([file,k,e])=>still(issue9+'design/'+file+'.png',k,e)),
+    still('assets/apps/notes/gyeol.png','결','Gyeol'),still('assets/apps/notes/mid-century.png','미드센추리','Mid-Century'),
+    still('lab/rams.png','비례와 격자','Proportion and grids'),still('lab/pixel.png','픽셀 아트','Pixel art')]
 };
-const shortNotes={
-  sensor:{
-    title:'AirPods Max Motion',
-    tagline:['고개를 끄덕이거나 돌릴 때의 각도와 속도를 iPhone에 기록하는 헤드폰 센서 실험입니다.','An iPhone experiment using headphone sensors to log the angle and speed of a nod or turn.']
-  },
-  stillroom:{
-    title:'Stillroom',file:'stillroom.png',site:regionalSite('stillroom'),
-    tagline:['짙은 흑백과 두 가지 컬러 룩을 담은 iPhone 카메라. 세 가지 가상 렌즈로 구도를 바꿔 보세요.','An iPhone camera with a rich black-and-white mode, two color looks and three virtual lenses.']
-  },
-  burgerlog:{
-    title:'BurgerLog',file:'burgerlog.jpg',
-    tagline:['지출을 함께 기록하는 가계부입니다. 남은 예산으로 월말까지 하루에 얼마씩 쓸 수 있는지 보여줍니다.','Log expenses together and see how much you can spend each day until the end of the month.']
-  },
-  burning:{
-    title:'Burning Academy',file:'academy.png',
-    tagline:['카드를 모아 스파게티 코드와 싸우는 덱빌딩 로그라이크. 최종 보스는 졸업 발표입니다.','Build a deck to beat Spaghetti Code and face the final boss, the Graduation Presentation.']
-  }
+const builders=[
+  ['maryam','마리암','Maryam','석공','Mason','계단을 여러 단씩 잇습니다.','Lays several steps at once.'],
+  ['rafi','라피','Rafi','연 수선공','Kite mender','작업장까지 줄을 잇습니다.','Rigging lines connect the tower to the yard.'],
+  ['nadir','나디르','Nadir','측량공','Surveyor','굽은 계단에 레일을 깝니다.','Fits rails along curved stairs.'],
+  ['layla','라일라','Layla','윈치 정비공','Winch mechanic','두레박을 올리고 크레인을 세웁니다.','Raises the bucket and builds cranes.'],
+  ['jafar','자파르','Jafar','판재 목수','Carpenter','판재로 자재 슬라이드를 놓습니다.','Builds chutes to move supplies.'],
+  ['aram','아람','Aram','성직자','Cleric','기도로 동료를 축복합니다.','Brings the crew together in prayer.']
+];
+portfolio.sky.media=[
+  reel('sky/trailer-180','플레이 트레일러','Gameplay trailer','3:00','sky/trailer-180-poster.jpg',true,'sky/trailer-180'),
+  reel('assets/editorial/gameplay','계단을 짓는 법','Building a staircase','0:25','apps/gameplay.jpg',true,'assets/editorial/gameplay'),
+  reel('sky/lift-your-eyes','고개를 들어','Lift Your Eyes','0:40','sky/lift-your-eyes-poster.jpg',true,'sky/lift-your-eyes'),
+  reel('assets/editorial/skyward','항구의 작은 지휘자','The Little Conductor','2:08','apps/skyward.jpg'),
+  reel('sky/Relay','여섯 명, 하나의 탑','Six Builders, One Tower','2:08','apps/Relay.jpg'),
+  reel('sky/Undertow','하늘을 헤엄치는 것들','Swimming the Sky','2:04','apps/Undertow.jpg'),
+  still('assets/editorial/lighthouse-harbor.jpg','등대 선착장','Lighthouse Harbor'),still('sky/red-canyon.jpg','붉은 협곡','Red Canyon'),
+  still('sky/glacier-valley.jpg','빙하 골짜기','Glacier Valley'),still('sky/workyard.jpg','작업장','Workyard'),still('assets/editorial/tower.jpg','나선 계단','Spiral stairs'),
+  ...builders.map(([n,k,e,r,s,ko,en])=>({...still((n==='maryam'?'assets/editorial/':'sky/')+n+'.png',k+' · '+r,e+' · '+s,false),note:[ko,en]}))
+];
+portfolio.sky.credit=['홍보 영상에는 촬영을 위해 연출한 장면이 포함됩니다.','The promotional films include scenes staged for the camera.'];
+portfolio.burning={
+  title:'Burning Academy',platform:'iPhone',stage:['덱빌딩 로그라이크','Deckbuilding roguelike'],
+  tagline:['스파게티 코드부터 졸업 발표까지','From spaghetti code to graduation'],
+  description:['집중력을 써서 카드를 내고, 전투가 끝나면 새 카드로 덱을 다듬습니다. 열정이 바닥나면 이번 도전은 끝나지만 모아 둔 인사이트는 다음 학기에 남습니다.',
+    'Spend focus to play a card and build your deck with the spoils of battle. Run out of passion and the semester ends. The insight you earned carries over to the next one.'],
+  media:[still('assets/apps/notes/academy.png','입학','Admission',false),still('apps/battle.png','전투','Battle',false),still('apps/reward-large.png','보상','Rewards',false),still('apps/deck-large.png','덱','Deck',false)]
 };
 const arcade=[
   {id:'Octopus',name:['문어 이삿날','Moving Day'],type:['협동 운반','Co-op'],desc:['문어 뽀글이의 수조를 기울이지 않고 옮겨 보세요.','Carry a little octopus across the pier without spilling the water.']},

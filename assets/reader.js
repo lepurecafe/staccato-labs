@@ -2,13 +2,13 @@
 
 /*
  * A sheet keeps its natural place in the document. Only the two pages at the
- * fold are held in the viewport. Taller pages scroll normally until their
- * bottom margin arrives. No wheel or touch interception, no duplicate media.
+ * fold are held in the viewport. Each opening fits below the sticky menu.
+ * No wheel or touch interception, no duplicate media.
  */
 function magazineReader(pageChanged){
   const header=document.querySelector('.topline');
   const curl=document.querySelector('#page-curl');
-  const narrow=matchMedia('(max-width: 820px), (max-aspect-ratio: 4/5)');
+  const narrow=matchMedia('(max-width:540px),(max-width:820px) and (min-height:541px),(max-aspect-ratio:4/5)');
   const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,x));
   const ease=x=>x*x*(3-2*x);
   const px=x=>x.toFixed(2)+'px';
@@ -18,6 +18,17 @@ function magazineReader(pageChanged){
   let width=0,bar=0,view=0,frame=0,relayout=0,settle=0,lastTime=0;
   let cursor=0,goal=0,raw=0,rest=null,jump=null;
   let fixedY=null,lastY=0;
+  // Scale only residual overflow, never the spine, running heads or folios.
+  // The natural body stays measurable after a font, panel or lesson changes.
+  const fitWatch=new ResizeObserver(entries=>{
+    const bodies=new Set(entries.map(({target})=>
+      target.matches('.print-area')?target.firstElementChild:target));
+    for(const body of bodies){
+      const area=body.parentElement;
+      const fit=Math.min(1,area.clientHeight/body.offsetHeight,area.clientWidth/body.offsetWidth);
+      body.style.transform=fit<1?'scale('+fit+')':'';
+    }
+  });
   const sizeWatch=new ResizeObserver(entries=>{
     if(entries.some(({target})=>target===header?header.offsetHeight!==bar:
        rows.find(r=>r.page===target)?.height!==target.offsetHeight))scheduleLayout();
@@ -179,6 +190,13 @@ function magazineReader(pageChanged){
   }
   function scroll(){
     if(!rows.length)return;
+    // Resizing can clamp scrollY before the new spread positions are measured.
+    // Keep the current page until mount restores it in the new layout.
+    if(relayout)return;
+    if(width!==document.documentElement.clientWidth||view!==innerHeight-header.offsetHeight){
+      scheduleLayout();
+      return;
+    }
     const pos=y();
     if(pos===fixedY||Math.abs(pos-lastY)<.1)return;
     fixedY=null;
@@ -189,7 +207,10 @@ function magazineReader(pageChanged){
     lastY=pos;
     raw=pageAt(pos);
     if(!moving){
-      select(rows[Math.round(raw)]);
+      const nearest=rows[Math.round(raw)];
+      select(nearest);
+      clearTimeout(settle);
+      if(raw!==nearest.i)settle=setTimeout(()=>go(nearest,{animate:false}),165);
       return;
     }
     const i=Math.floor(raw);
@@ -239,6 +260,8 @@ function magazineReader(pageChanged){
     stop();
     clearPins();
     sizeWatch.disconnect();
+    fitWatch.disconnect();
+    document.querySelectorAll('.print-area,.page-body,#studio .wrap').forEach(el=>fitWatch.observe(el));
     rows.forEach(r=>r.host.classList.remove('bound','reading'));
     active=null;
     moving=enable;
@@ -358,14 +381,14 @@ function magazineReader(pageChanged){
   });
   window.addEventListener('hashchange',()=>{
     const target=byHash(location.hash);
-    if(target!==active)go(target,{animate:false,offset:noteOffset(target,location.hash)});
+    if(target && (target!==active || Math.abs(y()-target.start)>1))go(target,{animate:false});
   });
   window.addEventListener('scroll',scroll,{passive:true});
   window.addEventListener('resize',()=>{
     if(width!==document.documentElement.clientWidth||view!==innerHeight-header.offsetHeight)scheduleLayout();
   });
   // WebKit can still apply native fragment alignment after the first layout.
-  // Reconcile a deep link to a short feature once, unless the reader has moved on.
+  // Reconcile the opening spread once, unless the reader has moved on.
   let openingHash=location.hash;
   function releaseOpening(){openingHash=''}
   if(openingHash){
@@ -378,11 +401,8 @@ function magazineReader(pageChanged){
     if(!openingHash)return;
     document.fonts.ready.then(()=>requestAnimationFrame(()=>{
       if(!openingHash||location.hash!==openingHash)return;
-      const note=document.getElementById(openingHash.slice(1));
-      if(note?.matches('.note')){
-        const row=find(note);
-        go(row,{animate:false,offset:noteOffset(row,openingHash)});
-      }
+      const row=byHash(openingHash);
+      if(row)go(row,{animate:false,offset:noteOffset(row,openingHash)});
       releaseOpening();
     }));
   });

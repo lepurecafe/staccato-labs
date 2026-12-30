@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffc5d8">
-  <title>Staccato Labs — Apps &amp; Games</title>
+  <title>Staccato Labs — Apps, Side Projects &amp; Games</title>
   <meta name="description" content="Staccato Labs의 앱과 게임을 만나보세요. Little Visit, PitchVibe, 리듬타고와 바로 즐길 수 있는 웹 게임 다섯 편.">
   <link rel="icon" href="assets/editorial/staccato.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/issue.css">
+  <link rel="stylesheet" href="assets/features.css">
+  <link rel="stylesheet" href="assets/paper.css" media="screen">
   <script src="projects.js" defer></script>
   <script src="assets/layout.js" defer></script>
   <script src="assets/reader.js" defer></script>
@@ -35,7 +37,7 @@
     <div class="bar">
       <a class="brand" href="#top" aria-label="Staccato Labs"><svg class="ic"><use href="#flower"/></svg><span>Staccato Labs</span></a>
       <nav id="nav" aria-label="Sections">
-        <a href="#contents">Contents</a><a href="#apps">Apps</a><a href="#games">Games</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a>
+        <a href="#contents">Contents</a><a href="#apps">Apps</a><a href="#side-projects">Side projects</a><a href="#games">Games</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a>
       </nav>
       <div class="prefs">
         <button id="motion"></button>
@@ -88,19 +90,19 @@
       <div class="paper">
         <div class="leaf"><div class="face arcade-play">
           <div class="imprint"><b>Staccato Labs</b><span data-en="Special supplement">특별 부록</span></div>
-          <div class="page-body">
+          <div class="print-area"><div class="page-body">
             <h2 class="arcade-type">Arcade<svg class="ic"><use href="#star"/></svg></h2>
             <div id="cartridge"></div>
-          </div>
+          </div></div>
           <div class="folio" data-label="Arcade"></div>
         </div></div>
         <div class="leaf"><div class="face arcade-index">
           <div class="imprint"><b>Play list</b><span>Web Games</span></div>
-          <div class="page-body">
+          <div class="print-area"><div class="page-body">
             <h3 data-en="Five games, ready to play">설치 없이 즐기는 다섯 판</h3>
             <div id="arcade-picks"></div>
             <p class="play-note" data-en="In Korean. Best with a keyboard and mouse.">키보드와 마우스로 플레이하는 것을 권장합니다.</p>
-          </div>
+          </div></div>
           <div class="folio" data-label="Arcade"></div>
         </div></div>
       </div>
@@ -110,7 +112,11 @@
     <div class="wrap">
       <div class="headline"><h2>Studio</h2><p>Staccato Labs</p><span></span></div>
       <div class="story"><p data-en="We make apps and games that draw on music, motion and a sense of timing.">음악과 움직임, 그 사이의 타이밍으로<br>앱과 게임을 만듭니다.</p>
-        <a href="mailto:staccatolabs@gmail.com">staccatolabs@gmail.com <svg class="ic"><use href="#out"/></svg></a>
+        <address class="studio-contact">
+          <strong>BK Choi</strong>
+          <a href="tel:+821098119821" data-en="+82 10-9811-9821">010-9811-9821</a>
+          <a href="mailto:staccatolabs@gmail.com">staccatolabs@gmail.com <svg class="ic" aria-hidden="true"><use href="#out"/></svg></a>
+        </address>
       </div>
       <div class="signoff">
         <img class="shibas" src="assets/editorial/shibas.webp" alt="" loading="lazy">
@@ -127,6 +133,7 @@
     <div class="detail">
       <div class="gallery">
         <div id="detail-media"></div>
+        <audio controls hidden id="detail-audio" preload="none"></audio>
         <div class="gallery-bar"><button id="back" class="circle prev"><svg class="ic"><use href="#east"/></svg></button><span id="position" aria-live="polite"></span><button id="forward" class="circle"><svg class="ic"><use href="#east"/></svg></button></div>
       </div>
       <div class="about"><button id="dismiss" class="circle" autofocus><svg class="ic"><use href="#cross"/></svg></button>

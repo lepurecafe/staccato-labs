@@ -1,0 +1,179 @@
+/* One printed opening per viewport. The reader subtracts the actual menu. */
+html{scroll-padding-top:var(--head)}
+.still .sheet,.still .bound:not(.sheet){border:0}
+.cover-inner{height:calc(var(--window) - var(--tick))}
+.single .paper,.leaf{height:var(--window)}
+.leaf.pinned>.face{height:var(--window)}
+.leaf{container-type:size}
+.print-area{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.print-area>.page-body{flex:1 0 auto}
+#studio .paper{overflow:clip}
+#studio .wrap{flex:none;background:var(--pink)}
+@media(max-width:540px),(max-width:820px) and (min-height:541px),(max-aspect-ratio:4/5){
+  .sheet.paired .paper{display:grid;grid-template-columns:100%;grid-template-rows:51% 49%;height:var(--window)}
+  .paired .leaf{height:100%;min-height:0}
+  .paired .face .page-body{padding-block:1vh;gap:1vh}
+  .paired .arcade-play .page-body{width:min(100%,43vh);margin-inline:auto}
+  .arcade-type{font-size:min(14cqw,7vh)}
+  #arcade-picks img{width:min(16%,10vh)}
+  #arcade-picks button{padding-block:min(6px,.65vh)}
+  .toc-games .toc-list a{font-size:clamp(15px,min(4.7cqw,2.65vh),30px);padding-block:.17em}
+  .toc-games .toc-stage{height:min(32cqw,18vh)}
+  .toc-games .toc-list h3{font-size:min(6cqw,3.7vh)}
+  .toc-games .toc-list h3:not(:first-child){margin-top:.26em}
+}
+.sheet .face.journal{--space:clamp(6px,min(1.8cqw,1.35cqh),19px);--pad:min(5.5cqw,5.5cqh)}
+.face.journal .imprint{height:clamp(32px,5.5cqh,58px)}
+.face.journal .folio{min-height:clamp(38px,5.9cqh,64px)}
+.journal .piece h3,.form-studies .piece h3{font-size:min(var(--type),11cqw,7.6cqh)}
+.sheet .face.journal .piece p.intro,.pitch-studio .page-body p.intro,#design-lab .piece p.intro{
+  font-size:clamp(14px,min(3.6cqw,2.35cqh),23px);line-height:1.4}
+.journal .piece .caption p{font-size:clamp(15px,min(4cqw,2.8cqh),26px)}
+.journal .byline{gap:3px 10px}
+.journal .piece .copy .team{margin-top:.25em}
+.journal .frame-bar{padding-top:6px;font-size:clamp(13px,min(3cqw,2.35cqh),22px)}
+.journal .frame-bar small{display:inline;margin-left:4px}
+.journal :is(.frame-bar,.lesson-nav) button{width:clamp(33px,5cqh,46px);height:clamp(33px,5cqh,46px)}
+/* Desktop captures. On squat leaves, put the text beside the lead visual. */
+.mac-intro{display:grid;align-items:center;gap:var(--space)}
+:is(.mac-intro,.page-c3 .piece)>.plate{width:min(100%,51cqh);margin-inline:auto}
+#apps .frame img,.page-c3 .frame img{width:auto;max-height:29cqh;margin-inline:auto;max-width:100%;object-fit:contain}
+.sheet[data-chapter=apps] .page-c3 .piece>.plate{max-width:51cqh}
+@container (min-aspect-ratio: 7/10){
+  .mac-intro{grid-template-columns:56% 1fr;gap:3cqw}
+  .mac-intro .plate{width:min(100%,44cqh)}
+  #apps .frame img{max-height:31cqh}
+  .sheet[data-chapter=apps] .page-c3 .piece>.plate{max-width:46cqh}
+  .page-c3 .frame img{max-height:24cqh}
+}
+/* Portrait film and stills share a single baseline. */
+.phone-story{grid-template-columns:1fr 2.04fr;gap:var(--space) 2cqw;align-items:start;width:min(100%,63cqh);margin-inline:auto}
+.phone-story .frames{gap:2cqw}
+.phone-story .twins .frames{width:100%}
+.phone-story>div:last-child{grid-column:1/-1}
+.phone-story .mascot{float:right;height:min(15cqw,9cqh);margin:0 0 0 3cqw}
+.phone-story h4,.pitch-walk h4{font-size:clamp(18px,min(4.7cqw,3.5cqh),38px)}
+.phone-story h4 br,.pitch-walk h4 br{display:none}
+.phone-story .frame-bar{position:relative;width:149%;margin-left:-49%}
+.page-saber .phone-story .plate{align-self:center;margin-bottom:42px}
+:is(.page-stillroom,.page-burgerlog) .twins .frames{width:min(100%,46cqh);margin-inline:auto}
+@container(max-width:495px){
+  .phone-story{grid-template-columns:1fr 1fr;gap:var(--space) 3cqw;width:min(100%,41cqh)}
+  .phone-story .frame-bar{width:calc(200% + 3cqw);margin-left:calc(-100% - 3cqw)}
+  :is(.page-stillroom,.page-burgerlog) .twins .frames{width:min(100%,22.5cqh)}
+}
+.pitch-walk{grid-template-columns:min(40%,13.8cqh) 1fr;gap:4cqw}
+.pitch-walk .cut img{width:100%}
+.pitch-studio .feature-heading{font-size:min(7.3cqw,6.6cqh)}
+.journal .store-pair{flex-direction:row;width:min(100%,30.5cqh);margin-inline:auto;gap:1.7cqw}
+.journal .store-pair .cut{flex:1}
+@container(min-aspect-ratio:7/10){
+  :is(.page-pitch .piece,.pitch-studio .page-body){display:grid;grid-template-columns:1fr 2.08fr;grid-auto-rows:max-content;align-content:space-evenly;column-gap:2cqw;width:min(100%,72cqh);margin-inline:auto}
+  :is(.page-pitch .piece,.pitch-studio .page-body)>*{grid-column:1/-1}
+  .pitch-walk{display:contents}
+  .pitch-walk>:first-child{grid-column:1;grid-row:3;align-self:center}
+  .pitch-walk>div:last-child{grid-column:1/-1;grid-row:4}
+  .journal .store-pair{grid-column:2;grid-row:3;width:100%;gap:2cqw;align-items:center}
+  .pitch-studio .pitch-walk>:first-child,.journal.pitch-studio .store-pair{grid-row:2}
+  .pitch-studio .pitch-walk>div:last-child{grid-row:3}
+}
+/* Instructional material keeps navigation and sound controls in view. */
+#lesson{grid-template-columns:min(46%,18cqh) minmax(0,1fr);gap:3cqw}
+.lesson-print{width:100%}
+.lesson-copy{grid-template-columns:1fr;gap:1.4cqh}
+.lesson-copy .lesson-nav,.lesson-copy div[aria-live]{grid-column:auto}
+#lesson-title{font-size:clamp(17px,min(4.1cqw,3.2cqh),32px)}
+.lesson-index button{min-height:clamp(28px,4.5cqh,51px);padding:4px 0;font-size:clamp(13px,min(3.25cqw,2.25cqh),22px)}
+#chord-bars{font-size:clamp(11px,min(2.98cqw,2.05cqh),20px)}
+.sheet[data-chapter=apps] .page-tools .piece>.plate{max-width:min(100%,40cqh)}
+.page-tools .panels{width:min(100%,49cqh);margin-inline:auto}
+.page-tools .tool-keys{gap:.65cqh}
+.page-tools .tool-keys b{font-size:clamp(15px,min(3.55cqw,2.6cqh),25px)}
+.page-tools .tool-keys button+button{padding-top:.65cqh}
+.page-tools .tool-keys span{font-size:clamp(13px,min(3.2cqw,2.15cqh),19px)}
+/* Studies and project notes. */
+#audio .frames,#design-lab .frames{aspect-ratio:auto}
+#audio .frames .cut img,.audio-intro img{height:min(30cqh,57cqw);box-shadow:none}
+.audio-intro img{height:min(17cqh,27cqw)}
+#sensor .airpods{max-height:31cqh}
+#design-lab .piece h3{font-size:min(7cqw,5.8cqh)}
+#design-lab h4{font-size:min(5.6cqw,4cqh)}
+#design-lab .panels{padding:0;border:0}
+#design-lab .frame img{width:auto;max-width:100%;max-height:23cqh;margin:auto;box-shadow:none;outline:0}
+#design-lab .piece{justify-content:space-evenly}
+@container(min-aspect-ratio:7/10){
+  #design-lab .piece{display:grid;grid-template-columns:34% 1fr;align-content:space-evenly;align-items:center;column-gap:3cqw}
+  #design-lab .piece>:is(h3,small){grid-column:1/-1}
+  #design-lab .frame img{max-height:30cqh}
+}
+/* Short landscape windows have less space below the browser chrome. */
+@media (max-height:540px) and (orientation:landscape){
+  :root{--bar:40px;--tick:28px}
+  #studio .story p{flex-basis:11em;font-size:clamp(18px,3vw,25px)}
+  #studio .story{gap:12px}
+  #studio .studio-contact{font-size:clamp(16px,2.3vw,20px)}
+  #studio:lang(en) .signoff{margin-top:14vh}
+  .ticker{font-size:16px}
+  .imprint,.face.journal .imprint{height:25px;font-size:12px}
+  .folio,.face.journal .folio{min-height:29px;font-size:12px}
+  .folio :is(button,a){min-height:28px}
+  .cover-copy{top:32%}
+  .cover-copy p{font-size:4.6cqh;margin:1.5cqh 0}
+  #open-film{padding:.54em 1em;font-size:12px}
+  .cover-inner .unfold{bottom:2%;font-size:12px}
+  #shortcuts{height:46%;top:29%;right:14%;gap:2%}
+  .cutout{height:12cqh}
+  .tease strong{font-size:11px}
+  .controls{font-size:12px;bottom:3%;right:7%}
+  .controls .circle{width:32px}
+  .sideprint{font-size:9px}
+  .cover-lines{right:3%;font-size:3cqh;top:37%}
+  .journal .frame-bar button,.journal .lesson-nav button{width:26px;height:26px}
+  .sheet .face.journal{--space:4px}
+  .journal .piece .meta,.journal .reel,.journal .piece .site,.journal .piece .copy .team,.journal .frame-bar{font-size:12px}
+  .sheet .face.journal .piece p.intro,.pitch-studio .page-body p.intro,#design-lab .piece p.intro{font-size:13px;line-height:1.3}
+  .journal .piece .caption p{font-size:13px}
+  .journal .piece h3,.form-studies .piece h3{font-size:6.6cqh}
+  :is(.page-pitch .piece,.pitch-studio .page-body){width:100%;grid-template-columns:15% 32% 1fr;column-gap:2cqw}
+  .journal .store-pair{gap:1cqw}
+  .pitch-walk>div:last-child{grid-column:3;grid-row:3}
+  .pitch-studio .pitch-walk>div:last-child{grid-row:2}
+  .phone-story{width:100%;grid-template-columns:20% 42% 1fr}
+  .phone-story>div:last-child{grid-column:auto}
+  .phone-story .mascot{height:8cqh}
+  .phone-story h4,.pitch-walk h4{font-size:15px}
+  .phone-story .twins .companion{display:revert}
+  .phone-story .frame-bar{width:149%;margin-left:-49%}
+  .phone-story .twins .frames{gap:1cqw}
+  .lesson-index{grid-template-columns:repeat(3,1fr);gap:0 6px}
+  .lesson-index button{font-size:12px;min-height:23px}
+  #lesson{grid-template-columns:16cqh 1fr}
+  .lesson-copy{grid-template-columns:auto 1fr}
+  .lesson-nav,.lesson-copy div[aria-live]{grid-column:1/-1}
+  .lesson-copy .listen{min-height:29px;padding:4px 10px;font-size:12px}
+  .page-tools .tool-keys b,.page-tools .tool-keys span{font-size:12px}
+  .page-tools .tool-keys button{grid-template-columns:31% 1fr}
+  .toc-list a,.toc-games .toc-list a{font-size:14px;padding-block:.05em}
+  .toc-list h3,.toc-games .toc-list h3{font-size:18px}
+  .toc-opener h2{font-size:10cqw}
+}
+@media (min-width:541px) and (max-width:740px) and (max-height:540px){
+  .masthead{width:64cqw;left:50%;top:2%}
+  .cover-inner .issue{width:7.8cqw;left:4cqw;top:3%;padding:.4cqw}
+  .issue b{font-size:4.1cqw}
+  .issue span,.issue small{font-size:1.25cqw}
+  .actor{left:51%;width:163cqh;top:20%}
+  #sticker{left:61%;top:24%;width:11cqw;font-size:1.9cqw}
+  #shortcuts{left:auto;right:6%;top:13%;flex-direction:column;align-items:center;width:18cqw;height:57%;justify-content:space-evenly}
+  .tease{width:100%}
+  #cover .cover-copy h2{font-size:13cqh}
+  .cover-copy .underline{width:24cqw}
+  .cover-copy{top:36%}
+  .jump,.pair{left:52%;top:23%}
+  .controls{right:4%;gap:1cqw}
+  .controls .circle{width:28px}
+  .imprint,.folio{font-size:11px}
+  .folio button span{max-width:44cqw}
+  .play-note{font-size:11px}
+  #arcade-picks span{display:none}
+}
